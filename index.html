@@ -1,844 +1,449 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>От хаоса к системе | Интенсив ИИ для предпринимателей</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            /* НОВАЯ ЦВЕТОВАЯ ГАММА: Доверие + Энергия */
-            --primary: #6B5B95;       /* Глубокий фиолетовый - интеллект, wisdom */
-            --primary-dark: #4A3F70;
-            --primary-light: #E8E5F0;
-            
-            --accent: #FF9A56;        /* Мягкий коралл - энергия, действие */
-            --accent-light: #FFE0CC;
-            
-            --gray-text: #1F2937;
-            --gray-secondary: #6B7280;
-            --gray-light: #F9FAFB;
-            --gray-border: #E5E7EB;
-            --white: #FFFFFF;
-            --green-check: #10B981;
-            --success: #D1E7DD;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: var(--gray-text);
-            background: var(--white);
-        }
-
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* HEADER */
-        header {
-            padding: 24px 0;
-            border-bottom: 1px solid var(--gray-border);
-            position: sticky;
-            top: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-        }
-
-        header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: -0.5px;
-        }
-
-        nav {
-            display: flex;
-            gap: 32px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--gray-text);
-            font-size: 15px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* HERO */
-        .hero {
-            padding: 80px 0 100px;
-            text-align: center;
-            background: linear-gradient(180deg, var(--white) 0%, var(--primary-light) 100%);
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            font-weight: 800;
-            margin-bottom: 24px;
-            line-height: 1.15;
-            color: var(--gray-text);
-            letter-spacing: -1px;
-        }
-
-        .hero h1 .accent {
-            color: var(--accent);
-            background: linear-gradient(135deg, var(--accent), #FF7F3F);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 20px;
-            color: var(--gray-secondary);
-            margin-bottom: 48px;
-            max-width: 720px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-
-        .btn {
-            padding: 16px 36px;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent), #FF7F3F);
-            color: var(--white);
-            box-shadow: 0 4px 14px rgba(255, 127, 63, 0.25);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 127, 63, 0.35);
-        }
-
-        .btn-secondary {
-            background: var(--white);
-            color: var(--gray-text);
-            border: 1px solid var(--gray-border);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .btn-secondary:hover {
-            background: #F9FAFB;
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* PROBLEMS SECTION */
-        .problems {
-            padding: 100px 0;
-            background: var(--white);
-        }
-
-        .section-title {
-            font-size: 38px;
-            font-weight: 800;
-            margin-bottom: 60px;
-            text-align: center;
-            color: var(--gray-text);
-            letter-spacing: -0.5px;
-        }
-
-        .problems-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
-        }
-
-        .problem-card {
-            background: var(--white);
-            padding: 32px;
-            border-radius: 16px;
-            border: 1px solid var(--gray-border);
-            transition: all 0.3s;
-        }
-
-        .problem-card:hover {
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-            border-color: var(--primary-light);
-            transform: translateY(-4px);
-        }
-
-        .problem-icon {
-            font-size: 36px;
-            margin-bottom: 20px;
-            background: var(--primary-light);
-            width: 64px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            color: var(--primary);
-        }
-
-        .problem-card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--gray-text);
-        }
-
-        .problem-card p {
-            font-size: 16px;
-            color: var(--gray-secondary);
-            line-height: 1.6;
-        }
-
-        /* SOLUTION SECTION */
-        .solution {
-            padding: 100px 0;
-            background: var(--gray-light);
-        }
-
-        .solution-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .solution-text h2 {
-            font-size: 38px;
-            font-weight: 800;
-            margin-bottom: 24px;
-            color: var(--gray-text);
-            line-height: 1.2;
-        }
-
-        .solution-text h2 .accent {
-            color: var(--primary);
-        }
-
-        .solution-text p {
-            font-size: 17px;
-            color: var(--gray-secondary);
-            margin-bottom: 24px;
-            line-height: 1.7;
-        }
-
-        .benefits-list {
-            list-style: none;
-            margin-bottom: 40px;
-        }
-
-        .benefits-list li {
-            font-size: 17px;
-            color: var(--gray-text);
-            margin-bottom: 16px;
-            padding-left: 36px;
-            position: relative;
-            font-weight: 500;
-        }
-
-        .benefits-list li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--green-check);
-            font-weight: 800;
-            font-size: 20px;
-            background: rgba(16, 185, 129, 0.1);
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            top: 2px;
-        }
-
-        .process-timeline {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 32px;
-        }
-
-        .timeline-item {
-            display: flex;
-            gap: 24px;
-            align-items: flex-start;
-        }
-
-        .timeline-marker {
-            width: 48px;
-            height: 48px;
-            background: var(--white);
-            color: var(--primary);
-            border: 2px solid var(--primary-light);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 20px;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(107, 91, 149, 0.1);
-        }
-
-        .timeline-content h4 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--gray-text);
-        }
-
-        .timeline-content p {
-            font-size: 15px;
-            color: var(--gray-secondary);
-        }
-
-        /* HOW IT WORKS */
-        .how-it-works {
-            padding: 100px 0;
-            background: var(--white);
-        }
-
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .method-card {
-            background: var(--gray-light);
-            padding: 40px;
-            border-radius: 16px;
-            text-align: center;
-            transition: all 0.3s;
-            border: 1px solid transparent;
-        }
-
-        .method-card:hover {
-            background: var(--white);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-            border-color: var(--gray-border);
-            transform: translateY(-6px);
-        }
-
-        .method-number {
-            font-size: 64px;
-            font-weight: 800;
-            color: var(--primary-light);
-            margin-bottom: -20px;
-            line-height: 1;
-            position: relative;
-            z-index: 1;
-        }
-
-        .method-card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: var(--gray-text);
-            position: relative;
-            z-index: 2;
-        }
-
-        .method-card p {
-            font-size: 16px;
-            color: var(--gray-secondary);
-            line-height: 1.6;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* TESTIMONIALS */
-        .testimonials {
-            padding: 100px 0;
-            background: var(--primary-light);
-            background: linear-gradient(180deg, var(--white) 0%, #F8F7FC 100%);
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 16px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            border: 1px solid var(--gray-border);
-        }
-
-        .testimonial-text {
-            font-size: 17px;
-            font-style: italic;
-            color: var(--gray-secondary);
-            margin-bottom: 20px;
-            line-height: 1.7;
-        }
-
-        .testimonial-author {
-            font-weight: 700;
-            color: var(--gray-text);
-            font-size: 15px;
-        }
-
-        .testimonial-role {
-            font-size: 14px;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        /* FORMAT SECTION */
-        .format {
-            padding: 100px 0;
-            background: var(--white);
-        }
-
-        .format .problem-card {
-            border-top: 4px solid var(--primary);
-            background: var(--gray-light);
-            border-left: none;
-            border-right: none;
-            border-bottom: none;
-        }
-
-        /* CTA SECTION */
-        .final-cta {
-            padding: 100px 0;
-            text-align: center;
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .final-cta h2 {
-            font-size: 40px;
-            font-weight: 800;
-            margin-bottom: 24px;
-            color: var(--white);
-        }
-
-        .final-cta p {
-            font-size: 20px;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 48px;
-            max-width: 640px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .final-cta .btn-primary {
-            background: var(--white);
-            color: var(--primary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-        
-        .final-cta .btn-primary:hover {
-            background: var(--accent-light);
-            transform: translateY(-2px);
-        }
-        
-        .final-cta .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid rgba(255,255,255,0.4);
-            box-shadow: none;
-        }
-        
-        .final-cta .btn-secondary:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: var(--white);
-            color: var(--white);
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--gray-text);
-            padding: 60px 0;
-            text-align: center;
-            color: rgba(255,255,255,0.6);
-            font-size: 14px;
-        }
-
-        .footer-contacts {
-            margin-bottom: 24px;
-        }
-
-        .footer-contacts a {
-            color: var(--white);
-            text-decoration: none;
-            margin: 0 16px;
-            font-weight: 500;
-            transition: color 0.2s;
-            font-size: 16px;
-        }
-
-        .footer-contacts a:hover {
-            color: var(--accent);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            .section-title {
-                font-size: 30px;
-            }
-
-            .solution-content {
-                grid-template-columns: 1fr;
-                gap: 50px;
-            }
-
-            nav {
-                display: none; /* Simple mobile hide for now */
-            }
-            
-            .header .container {
-                justify-content: center;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        /* ANIMATION */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Предлагаемая организация обучения в рамках курса «Нейросети для подростков» (13–16 лет): тарифы Base (96 часов) и Pro (80 часов) как отдельные маршруты, проектная работа разных типов, вопросы для согласования и документы для скачивания.">
+<title>Предложение по организации обучения — «Нейросети для подростков» (13–16 лет)</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #5b6570;
+    --border: #d9dee5;
+    --accent: #2b5f8e;
+    --accent-dark: #234e73;
+    --accent-soft: #eaf1f7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #c9dcec;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #16283c;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .fact {
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #24425e;
+  }
+  .fact strong { font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #16283c;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 16.5px;
+    color: var(--accent);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .note {
+    background: #f8f9fb;
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 15px;
+    border-radius: 0 6px 6px 0;
+    margin: 14px 0 0;
+  }
+  .stages { counter-reset: st; list-style: none; padding: 0; margin: 0; }
+  .stages li {
+    position: relative;
+    padding: 0 0 16px 44px;
+    margin: 0;
+  }
+  .stages li::before {
+    counter-increment: st;
+    content: counter(st);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stages li::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 34px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--border);
+  }
+  .stages li:last-child::after { display: none; }
+  .stages b { display: block; margin-bottom: 2px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 8px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); color: #24425e; font-weight: 600; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chapter {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #fbfcfd;
+  }
+  .chapter h3 { margin-top: 0; }
+  .chapter .hours {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+  .chapter ul { padding-left: 18px; font-size: 14.5px; margin-bottom: 6px; }
+  .chapter .pr { font-size: 14px; color: var(--muted); }
+  .qlist { list-style: none; padding: 0; margin: 0; }
+  .qlist li {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fbfcfd;
+  }
+  .qlist b { display: block; color: #16283c; margin-bottom: 4px; }
+  .qlist span { color: var(--muted); font-size: 14.5px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .dl-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: #fbfcfd;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dl-card h3 { margin: 0; font-size: 16px; color: #16283c; }
+  .dl-card .meta { font-size: 13.5px; color: var(--muted); margin-top: -4px; }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-ghost {
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-ghost:hover { background: var(--accent-soft); }
+  .btn:focus-visible {
+    outline: 3px solid #f2b441;
+    outline-offset: 2px;
+  }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .status-box {
+    background: var(--accent-soft);
+    border: 1px solid #c9dcec;
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 15.5px;
+    color: #24425e;
+    margin-bottom: 20px;
+  }
+  footer {
+    color: var(--muted);
+    font-size: 13.5px;
+    text-align: center;
+    padding-top: 8px;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    section, header.hero { padding: 18px 16px; border-radius: 10px; }
+    .chapters { grid-template-columns: 1fr; }
+    .stages li { padding-left: 40px; }
+  }
+</style>
 </head>
 <body>
-    <!-- HEADER -->
-    <header>
-        <div class="container">
-            <div class="logo">AI Mindset</div>
-            <nav>
-                <a href="#problems">Проблемы</a>
-                <a href="#solution">Решение</a>
-                <a href="#how">Как работает</a>
-                <a href="#contact">Контакты</a>
-            </nav>
-        </div>
-    </header>
+<div class="wrap">
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="container">
-            <h1>Из <span class="accent">хаоса информации</span> в систему, которая работает</h1>
-            <p>Вы теряете время и деньги, потому что ваши знания, процессы и идеи разбросаны по 10 местам. Мы помогаем навести порядок и превратить это в актив.</p>
-            
-            <div class="cta-buttons">
-                <a href="https://t.me/TagirFeo" class="btn btn-primary" target="_blank">
-                    💬 Написать в Telegram
-                </a>
-                <a href="tel:+79786508626" class="btn btn-secondary">
-                    📞 Позвонить
-                </a>
-            </div>
-        </div>
-    </section>
+  <header class="hero">
+    <span class="badge">Предложение для рассмотрения</span>
+    <h1>Предложение по организации обучения в рамках курса «Нейросети для подростков» (13–16 лет)</h1>
+    <p class="lead">Практическая организация действующего курса: подросток решает собственную
+      осмысленную задачу вместе с ИИ и через неё проходит все обязательные модули выбранного
+      тарифа. Тип проекта определяется задачей ученика и не сводится к одному обязательному формату.</p>
+    <div class="facts">
+      <span class="fact"><strong>Base — 96 часов</strong> · 48 уроков · 6 месяцев</span>
+      <span class="fact"><strong>Pro — 80 часов</strong> · 40 уроков · 5 месяцев</span>
+      <span class="fact"><strong>Два отдельных маршрута</strong> · 2 пары в неделю в каждом</span>
+    </div>
+  </header>
 
-    <!-- PROBLEMS -->
-    <section class="problems" id="problems">
-        <div class="container">
-            <h2 class="section-title">Откуда берутся эти проблемы</h2>
-            
-            <div class="problems-grid">
-                <div class="problem-card">
-                    <div class="problem-icon">📁</div>
-                    <h3>Информация разбросана</h3>
-                    <p>Файлы в облаке, заметки в телефоне, идеи в мессенджерах, контракты в папке, знания в голове. Ничего не находится, когда нужно.</p>
-                </div>
 
-                <div class="problem-card">
-                    <div class="problem-icon">⏳</div>
-                    <h3>Нет времени на важное</h3>
-                    <p>2–3 часа в день на стратегию, остальное — повседневные задачи. Когда дело доходит до систематизации и развития, времени нет.</p>
-                </div>
+  <section id="documents" style="margin:28px 0;padding:24px;background:#fff;border:1px solid #d9dee5;border-radius:12px;">
+    <h2>Документы комплекта</h2><p>Основные рабочие документы: предложение, аудит источника, матрица модулей Base и Pro, авторская методическая карта и вопросы для согласования.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;"><a href="documents/00_PROPOSAL_FOR_DIRECTOR.md" download style="display:block;padding:10px 12px;border:1px solid #d9dee5;border-radius:8px;background:#fff;text-decoration:none;color:#234e73;">Предложение директору<small style="display:block;color:#5b6570;font-size:12px;">00_PROPOSAL_FOR_DIRECTOR.md</small></a>
+<a href="documents/01_SOURCE_PROGRAM_AUDIT.md" download style="display:block;padding:10px 12px;border:1px solid #d9dee5;border-radius:8px;background:#fff;text-decoration:none;color:#234e73;">Аудит исходной программы<small style="display:block;color:#5b6570;font-size:12px;">01_SOURCE_PROGRAM_AUDIT.md</small></a>
+<a href="documents/02_CURRICULUM_MAPPING.md" download style="display:block;padding:10px 12px;border:1px solid #d9dee5;border-radius:8px;background:#fff;text-decoration:none;color:#234e73;">Карта соответствия Base и Pro<small style="display:block;color:#5b6570;font-size:12px;">02_CURRICULUM_MAPPING.md</small></a>
+<a href="documents/03_AUTHOR_METHOD_MAP.md" download style="display:block;padding:10px 12px;border:1px solid #d9dee5;border-radius:8px;background:#fff;text-decoration:none;color:#234e73;">Карта авторской методики<small style="display:block;color:#5b6570;font-size:12px;">03_AUTHOR_METHOD_MAP.md</small></a>
+<a href="documents/04_APPROVAL_QUESTIONS.md" download style="display:block;padding:10px 12px;border:1px solid #d9dee5;border-radius:8px;background:#fff;text-decoration:none;color:#234e73;">Вопросы для согласования<small style="display:block;color:#5b6570;font-size:12px;">04_APPROVAL_QUESTIONS.md</small></a></div>
+  </section>
+  <div class="status-box">
+    <strong>Статус:</strong> предложение для рассмотрения. Не заменяет действующие документы Академии
+    и применяется только после необходимых согласований.
+  </div>
 
-                <div class="problem-card">
-                    <div class="problem-icon">🤖</div>
-                    <h3>ИИ не решает ваши проблемы</h3>
-                    <p>ChatGPT и другие боты дают общие ответы, потому что не знают контекст вашего дела. Вы пробуете, разочаровываетесь, оставляете попытки.</p>
-                </div>
+  <section id="about">
+    <h2>Краткое описание</h2>
+    <p>Исходное описание курса сохраняет два тарифа — Base и Pro — как два отдельных маршрута
+      с разной продолжительностью и собственной последовательностью модулей. Объём тарифа Base —
+      96 академических часов, тарифа Pro — 80 академических часов; занятия проходят два раза
+      в неделю парами. Содержание модулей, их практические задания и ожидаемый результат каждого
+      модуля не изменяются.</p>
+    <p>Меняется способ организации обучения: вместо последовательности отвлечённых заданий
+      каждый ученик работает над собственной задачей, а преподаватель ведёт его через обязательные
+      модули тарифа по общим контрольным точкам. Там, где собственная задача тему естественно
+      не покрывает, используется короткая общая практическая работа на нейтральном материале —
+      обязательный минимум осваивает каждый ученик.</p>
+  </section>
 
-                <div class="problem-card">
-                    <div class="problem-icon">😰</div>
-                    <h3>Боязнь технологии</h3>
-                    <p>Слишком много информации про ИИ, слишком много обещаний. Вам кажется, что это сложно, не для вас, или что-то потеряется.</p>
-                </div>
+  <section id="results">
+    <h2>Ожидаемые результаты</h2>
+    <p>Различаются два результата. <strong>Результат проекта</strong> зависит от выбранной задачи:
+      приложение или AI-помощник, исследование, аналитический отчёт, автоматизация, мультимедийный
+      продукт, прототип или иной уместный результат. <strong>Результат обучения</strong> общий:
+      подросток умеет сформулировать задачу и критерии проверки, выбрать подходящий инструмент,
+      построить и уточнить запрос или инструкцию, проверить ответ, источники и расчёты, заметить
+      ограничения и ошибки, безопасно обращаться с данными, провести тест или сравнение и объяснить
+      собственный вклад.</p>
+    <ul>
+      <li>По тарифу Base демонстрируются: личный протокол безопасной работы, спецификации запросов,
+        текстовый материал с прозрачным путём проверки, визуальная система с проверенными лицензиями,
+        учебный классификатор с тестами, обоснованный выбор сервиса и итоговый проект с защитой.</li>
+      <li>По тарифу Pro демонстрируются: доказанная проблема пользователя, корпус знаний с метаданными,
+        воспроизводимый анализ данных, много-ролевой workflow, рабочий прототип автоматизации,
+        QA-план с критериями готовности, улучшение продукта после UX-тестирования и портфолио-кейс
+        с защитой перед экспертом.</li>
+    </ul>
+    <p>Курс не обещает профессиональную квалификацию, трудоустройство, доход или гарантированное
+      коммерческое качество продукта.</p>
+  </section>
 
-                <div class="problem-card">
-                    <div class="problem-icon">💰</div>
-                    <h3>Потери денег и времени</h3>
-                    <p>Каждый месяц вы переделываете одно и то же. Каждый клиент — с нуля. Каждый проект — как в первый раз. Масштабирование невозможно.</p>
-                </div>
+  <section id="stages">
+    <h2>Как проходит обучение</h2>
+    <ol class="stages">
+      <li><b>Входная оценка и персональный маршрут.</b> Определяется уровень по безопасности,
+        промптингу, фактчекингу и данным; пробелы закрываются bridge-заданиями. В Pro дополнительно
+        подтверждаются компетенции артефактами и выбирается проектная роль (product, UX, data или QA).</li>
+      <li><b>Выбор собственной задачи.</b> Ученик определяет, что ему интересно исследовать, улучшить,
+        создать или понять, кому может быть полезен результат и как проверить, что результат получился.
+        Если своей идеи пока нет, преподаватель предлагает безопасные стартовые варианты.</li>
+      <li><b>Первая практическая проба с ИИ.</b> Первый видимый результат: качественный запрос, несколько
+        вариантов, проверка одного утверждения или простой прототип. Цикл «задача → запрос → вариант →
+        проверка → улучшение» становится основой дальнейшей работы.</li>
+      <li><b>Обязательные модули через проект и общие практики.</b> Каждый модуль осваивается в контексте
+        задачи ученика, а если проект тему не покрывает — в короткой общей работе. Освоение подтверждается
+        наблюдаемым свидетельством: артефактом, журналом, тестом, сравнением или объяснением ученика.</li>
+      <li><b>Углубление по сильной стороне.</b> После базового прохождения всех направлений ученик может
+        глубже развиваться в том, что ему интересно: исследование, работа с данными, визуальная коммуникация,
+        проектирование, автоматизация, тестирование или безопасность.</li>
+      <li><b>Итоговая демонстрация.</b> Ученик показывает результат тарифа и объясняет постановку задачи,
+        проверку, ограничения и собственный вклад. Проект по ходу курса можно уточнять или менять без потери
+        подтверждённых результатов модулей.</li>
+    </ol>
+  </section>
 
-                <div class="problem-card">
-                    <div class="problem-icon">🎯</div>
-                    <h3>Нет ясного плана</h3>
-                    <p>Вы хотите использовать ИИ для своего бизнеса, но не понимаете, с какой задачи начать и какой инструмент выбрать.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="projects">
+    <h2>Типы проектов: приложение — только один из вариантов</h2>
+    <p>Ученик не обязан создавать мобильное приложение. В зависимости от задачи результатом может быть:</p>
+    <ul>
+      <li>мобильное или веб-приложение, персональный AI-помощник или многошаговый workflow;</li>
+      <li>исследование с доказательным отчётом и проверкой источников;</li>
+      <li>анализ или визуализация данных, учебный классификатор на безопасных данных;</li>
+      <li>no-code автоматизация понятного процесса с ручным подтверждением там, где ошибка дорога;</li>
+      <li>мультимедийный или визуальный продукт, презентация или образовательный материал;</li>
+      <li>иной результат, если он соответствует возрасту, ресурсам и содержанию выбранного тарифа.</li>
+    </ul>
+    <p>Не любой тип проекта одинаково покрывает все модули: недостающие темы закрываются общими
+      практическими работами. В Pro глубину отдельных практик определяет выбранная проектная роль ученика.</p>
+  </section>
 
-    <!-- SOLUTION -->
-    <section class="solution" id="solution">
-        <div class="container">
-            <div class="solution-content">
-                <div class="solution-text">
-                    <h2>Мы создаём <span class="accent">персональную систему</span> вашего бизнеса</h2>
-                    
-                    <p>Это не очередной курс, а практическое сопровождение. Сначала вы работаете один на один с нашей командой, разбираете именно ваши процессы, проблемы и задачи.</p>
-                    
-                    <p><strong>Потом, когда фундамент готов, вы присоединяетесь к группе</strong> — и среди единомышленников довешиваете решение до полноты и масштаба.</p>
+  <section id="tariffs">
+    <h2>Два тарифа — два отдельных маршрута</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Параметр</th><th>Base</th><th>Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Академические часы</td><td><strong>96</strong></td><td><strong>80</strong></td></tr>
+          <tr><td>Уроков за курс</td><td>48</td><td>40</td></tr>
+          <tr><td>Длительность</td><td>6 месяцев</td><td>5 месяцев</td></tr>
+          <tr><td>Частота</td><td>2 пары в неделю</td><td>2 пары в неделю</td></tr>
+          <tr><td>Вход</td><td>Модуль 0: проверка базы знаний и личный маршрут с bridge-заданиями</td><td>Подтверждение компетенций артефактами, выбор роли и bridge-план</td></tr>
+          <tr><td>Итог</td><td>Итоговый проект по реальному брифу и защита</td><td>Портфолио-кейс и защита проекта перед экспертом</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Распределение часов по модулям в исходном описании отсутствует и здесь не выдумывается.
+      В исходном описании заключительный блок Pro обозначен вторым номером «8 модуль» — оригинал
+      не исправляется, вопрос вынесен на согласование.</p>
+  </section>
 
-                    <h3 style="font-size: 20px; font-weight: 700; margin-top: 40px; margin-bottom: 20px; color: var(--gray-text);">Что вы получаете:</h3>
-                    
-                    <ul class="benefits-list">
-                        <li>Структурированную базу всех ваших знаний и процессов</li>
-                        <li>Ясное понимание, где и как ИИ экономит вам время уже сейчас</li>
-                        <li>Инструменты, которые работают на автопилоте</li>
-                        <li>5–10 часов дополнительного времени каждую неделю</li>
-                        <li>Готовность к изменениям в 2026 году и дальше</li>
-                    </ul>
-                </div>
+  <section id="tools">
+    <h2>Инструменты, безопасность и условия применения</h2>
+    <p><strong>Роли.</strong> Ученик формулирует задачу, работает с ИИ, проверяет результат и объясняет
+      собственный вклад. Преподаватель ведёт его через обязательные модули и принимает окончательное
+      педагогическое решение. ИИ — рабочий инструмент: он помогает уточнить задачу, предложить варианты,
+      создать черновик и предложить проверки, но его ответ не считается автоматически истинным.</p>
+    <p><strong>История работы.</strong> С первого занятия в разумном объёме сохраняются задача, версии,
+      ключевые запросы и решения, источники, тесты и рефлексия. Личное пространство ученика по умолчанию
+      приватно; публичный показ — только добровольно и при наличии необходимых согласий. Ученик не оценивается
+      по числу запросов, публикаций или внешней видимости.</p>
+    <p><strong>Безопасность.</strong> Используются только сервисы, допущенные Академией для группы 13–16 лет.
+      Настоящие персональные и иные чувствительные данные во внешние ИИ-сервисы не загружаются; для работ
+      и датасетов используются вымышленные, обезличенные или явно разрешённые данные.</p>
+    <p><strong>Коммуникация.</strong> Общение, сдача работ и обратная связь ведутся по каналу,
+      одобренному Академией для этой возрастной группы.</p>
+  </section>
 
-                <div class="process-timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker">1</div>
-                        <div class="timeline-content">
-                            <h4>Диагностика</h4>
-                            <p>Мы послушаем, какие процессы теряют вам деньги и время. Нарисуем карту вашего хаоса.</p>
-                        </div>
-                    </div>
+  <section id="questions">
+    <h2>Что нужно согласовать</h2>
+    <p>Отдельный документ «Вопросы для согласования» содержит 33 вопроса в семи группах. Ключевые
+      для запуска решения:</p>
+    <ul>
+      <li>статус Pro относительно Base, подтверждение объёмов тарифов и официальный номер заключительного блока Pro;</li>
+      <li>допустимость индивидуального проекта, его смены и разных типов проектов;</li>
+      <li>список допущенных ИИ-сервисов для 13–16 лет, правила аккаунтов, согласий и лимитов;</li>
+      <li>правила данных, безопасности, авторства, лицензий и согласий на пользовательское тестирование;</li>
+      <li>формы контроля и критерии, применимые к проектам разных типов;</li>
+      <li>официальный канал коммуникации и формат хранения учебной истории;</li>
+      <li>размер группы, оснащение аудиторий и условия парной работы и тестирования.</li>
+    </ul>
+  </section>
 
-                    <div class="timeline-item">
-                        <div class="timeline-marker">2</div>
-                        <div class="timeline-content">
-                            <h4>Структурирование</h4>
-                            <p>Помогаем создать персональную систему хранения знаний — так, чтобы даже ИИ понимал ваш контекст.</p>
-                        </div>
-                    </div>
+  <section id="downloads">
+    <h2>Скачивание документов</h2>
+    <div class="dl-group">
+      <h3>Исходное описание курса</h3>
+      <p>Исходное описание курса «Нейросети для подростков» (13–16 лет), PDF — без изменений, точная копия оригинала.</p>
+      <a class="btn btn-primary" href="downloads/00_SOURCE_NEURAL_NETWORKS_TEENS_13_16.pdf" download>Скачать исходное описание курса (PDF)</a>
+    </div>
+    <div class="dl-group">
+      <h3>Предлагаемая методика</h3>
+      <p>Предложение по организации обучения в рамках курса: два тарифа, проектная работа разных типов,
+        общие контрольные точки и компактная матрица соответствия модулям обоих тарифов.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="downloads/01_PROPOSED_COURSE_METHOD.pdf" download>Скачать методику (PDF)</a>
+        <a class="btn btn-ghost" href="downloads/01_PROPOSED_COURSE_METHOD.docx" download>DOCX</a>
+      </div>
+    </div>
+    <div class="dl-group">
+      <h3>Вопросы для согласования</h3>
+      <p>33 вопроса в семи группах: статус и содержание курса, проектная организация, инструменты и сервисы,
+        данные и безопасность, оценивание, коммуникация и хранение истории, организация и ресурсы.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="downloads/02_APPROVAL_QUESTIONS.pdf" download>Скачать вопросы (PDF)</a>
+        <a class="btn btn-ghost" href="downloads/02_APPROVAL_QUESTIONS.docx" download>DOCX</a>
+      </div>
+    </div>
+  </section>
 
-                    <div class="timeline-item">
-                        <div class="timeline-marker">3</div>
-                        <div class="timeline-content">
-                            <h4>Внедрение ИИ</h4>
-                            <p>Учим использовать инструменты так, чтобы они решали именно ваши задачи, а не общие.</p>
-                        </div>
-                    </div>
+  <div class="status-box">
+    <strong>Статус:</strong> предложение для рассмотрения. Материалы не заменяют действующие документы
+    Академии и применяются только после необходимых согласований.
+  </div>
 
-                    <div class="timeline-item">
-                        <div class="timeline-marker">4</div>
-                        <div class="timeline-content">
-                            <h4>Первые результаты</h4>
-                            <p>Запускаем пилот-проект. Вы видите, сколько часов и денег реально экономится.</p>
-                        </div>
-                    </div>
+  <footer>
+    Материалы для внутреннего рассмотрения в Академии · Курс «Нейросети для подростков» (13–16 лет) ·
+    Base — 96 часов · Pro — 80 часов
+  </footer>
 
-                    <div class="timeline-item">
-                        <div class="timeline-marker">5</div>
-                        <div class="timeline-content">
-                            <h4>Группа и масштаб</h4>
-                            <p>Присоединяетесь к сообществу. Обмениваетесь опытом и вместе масштабируете решение.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="how-it-works" id="how">
-        <div class="container">
-            <h2 class="section-title">Суть нашего подхода</h2>
-            
-            <div class="method-grid">
-                <div class="method-card">
-                    <div class="method-number">1</div>
-                    <h3>Персональный подход</h3>
-                    <p>Начинаем один на один. Разбираемся именно в вашем деле, вашем языке, вашем контексте.</p>
-                </div>
-
-                <div class="method-card">
-                    <div class="method-number">2</div>
-                    <h3>Фокус на практику</h3>
-                    <p>Не теория. Вы видите результаты и сразу применяете их в работе, а не потом гадаете, как это применить.</p>
-                </div>
-
-                <div class="method-card">
-                    <div class="method-number">3</div>
-                    <h3>Сообщество</h3>
-                    <p>После фундамента вы не одни. Вы среди людей, которые решают похожие задачи, и вместе результаты лучше.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">Что говорят о нас</h2>
-            
-            <div class="testimonial-card">
-                <div class="testimonial-text">"Я не понимал, как начать работать с ИИ в своем консалтинге. Оказалось, это не про кнопки, а про то, как организовать информацию. После работы с ними я сэкономил 10 часов в неделю на подготовку материалов."</div>
-                <div class="testimonial-author">Владимир К.</div>
-                <div class="testimonial-role">Бизнес-консультант</div>
-            </div>
-
-            <div class="testimonial-card">
-                <div class="testimonial-text">"Боялась, что всё слишком сложно. Но оказалось, что главное — структура, а не магия. Теперь мои ассистенты выполняют работу за меня, потому что контекст ясный."</div>
-                <div class="testimonial-author">Елена М.</div>
-                <div class="testimonial-role">Основательница онлайн-школы</div>
-            </div>
-
-            <div class="testimonial-card">
-                <div class="testimonial-text">"Главное, что я понял — это не про ИИ, это про то, как я думаю и организую своё дело. После интенсива я начал думать совсем по-другому о своих процессах."</div>
-                <div class="testimonial-author">Игорь П.</div>
-                <div class="testimonial-role">Фрилансер, разработчик</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FORMAT -->
-    <section class="format" id="format">
-        <div class="container">
-            <h2 class="section-title">Три уровня сопровождения</h2>
-            
-            <div class="problems-grid" style="margin-top: 40px;">
-                <div class="problem-card">
-                    <h3 style="color: var(--primary); margin-bottom: 12px;">📺 Первый контакт</h3>
-                    <p>Начните с бесплатной диагностики и вводного сеанса. Узнаёте, поймёте ли вы друг друга и нужна ли вам эта работа.</p>
-                </div>
-
-                <div class="problem-card">
-                    <h3 style="color: var(--primary); margin-bottom: 12px;">🎯 Глубокая работа</h3>
-                    <p>Индивидуальное и групповое сопровождение. Вы решаете реальные задачи, видите первые результаты, подключаетесь к сообществу.</p>
-                </div>
-
-                <div class="problem-card">
-                    <h3 style="color: var(--primary); margin-bottom: 12px;">🚀 Долгосрочное развитие</h3>
-                    <p>Персональная работа 1:1 для тех, чьи задачи выросли и требуют стратегического подхода на несколько месяцев.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-        <div class="container">
-            <h2>Готовы навести порядок и начать использовать ИИ по-настоящему?</h2>
-            <p>Первый шаг — записаться на диагностику. Это займёт 30 минут, и вы поймёте, нужна ли вам эта работа.</p>
-            
-            <div class="cta-buttons">
-                <a href="https://t.me/TagirFeo" class="btn btn-primary" target="_blank" style="font-size: 18px; padding: 18px 40px;">
-                    💬 Написать в Telegram
-                </a>
-                <a href="tel:+79786508626" class="btn btn-secondary" style="font-size: 18px; padding: 18px 40px;">
-                    📞 Позвонить
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-contacts">
-                <a href="https://t.me/TagirFeo" target="_blank">Telegram</a>
-                <a href="tel:+79786508626">+7 978 650 8626</a>
-            </div>
-            <p>© 2026 AI Mindset. Работаем для предпринимателей и самозанятых по всей России.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-        // Fade in on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.problem-card, .method-card, .testimonial-card, .timeline-item').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+</div>
 </body>
 </html>
